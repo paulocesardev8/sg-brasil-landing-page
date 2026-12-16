@@ -1,39 +1,44 @@
-# SG Brasil Porcelanato - Landing Page
+# SG Brasil Porcelanato: Landing Page & Store
 
-Landing page de alto padrão desenvolvida para a SG Brasil Porcelanato. Focada em conversão, demonstração de autoridade e vitrine de produtos (grandes formatos, marmorizados e amadeirados).
+Landing page and online catalogue for **SG Brasil Porcelanato**, a Brazilian porcelain tile brand. Visitors browse the collections, build an order and finish it on WhatsApp, where the sales team takes over.
 
-## 🚀 Tecnologias Utilizadas
+🔗 **Live:** [sg-brasil-landing-page.vercel.app](https://sg-brasil-landing-page.vercel.app)
 
-* **[Next.js](https://nextjs.org/)** (App Router)
-* **[React](https://react.dev/)**
-* **[Tailwind CSS](https://tailwindcss.com/)** (Estilização utilitária)
-* **[Heroicons](https://heroicons.com/)** (Ícones SVG)
+> The interface is in Portuguese because it serves Brazilian customers.
 
-## ⚙️ Como rodar o projeto localmente
+## Features
 
-1. Clone o repositório:
-\`\`\`bash
+- **Landing page** (`/`): collections, environments, testimonials and a WhatsApp call to action.
+- **Store** (`/loja`): porcelain niches grouped by model, with a collection filter, image carousel and product videos.
+- **Cart**: quantities, running total and support for "price on request" items.
+- **Address autocomplete**: the customer types a postal code (CEP) and the [ViaCEP](https://viacep.com.br) API fills in street and city.
+- **Custom niche quote**: one form for several made-to-measure pieces in a single request.
+- **WhatsApp checkout**: cart and quote become a pre-filled message, so there is no payment back end to maintain.
+- **Meta Pixel events**: `PageView`, `Contact`, `InitiateCheckout` and `Lead`.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · Heroicons · Lucide · Vercel
+
+## Project structure
+
+```
+app/
+├── page.tsx         # landing page
+└── loja/page.tsx    # store
+components/          # cart, carousel, video modal, quote form, Meta Pixel
+lib/produtos.ts      # product catalogue and helpers
+types/               # shared types
+public/              # images and videos
+```
+
+## Running locally
+
+```bash
 git clone https://github.com/paulocesardev8/sg-brasil-landing-page.git
-\`\`\`
-
-2. Instale as dependências:
-\`\`\`bash
+cd sg-brasil-landing-page
 npm install
-\`\`\`
+npm run dev     # http://localhost:3000
+```
 
-3. Inicie o servidor de desenvolvimento:
-\`\`\`bash
-npm run dev
-\`\`\`
-
-4. Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
-
-## 📦 Deploy (HostGator / Servidor Estático)
-
-Este projeto está configurado para exportação estática (`output: 'export'` no `next.config.ts`), ideal para hospedagens compartilhadas (cPanel). 
-
-Para gerar os arquivos finais de produção:
-\`\`\`bash
-npm run build
-\`\`\`
-O site compilado em HTML/CSS/JS puro estará disponível na pasta `out/`.
+Production build: `npm run build && npm start`.
